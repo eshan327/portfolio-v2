@@ -181,8 +181,15 @@ const diagrams = {
   map: MapRoute,
 }
 
-export default function ProjectVisual({ type }: { type: Visual }) {
+export default function ProjectVisual({
+  type,
+  preview = false,
+}: {
+  type: Visual
+  preview?: boolean
+}) {
   const Diagram = diagrams[type]
+  const id = `diagram-${type}`
   return (
     <svg
       viewBox="0 0 800 440"
@@ -193,7 +200,13 @@ export default function ProjectVisual({ type }: { type: Visual }) {
       strokeLinejoin="round"
       fill="none"
     >
-      <Diagram />
+      {preview ? (
+        <use href={`#${id}`} />
+      ) : (
+        <g id={id}>
+          <Diagram />
+        </g>
+      )}
     </svg>
   )
 }

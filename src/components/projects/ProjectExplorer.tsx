@@ -9,10 +9,11 @@ import { PORTFOLIO_PROJECTS as projects } from '@/data/projects'
 import styles from './ProjectExplorer.module.css'
 import ProjectVisual from './ProjectVisual'
 
-// Only the wrappers fade. Reuse the same diagrams across hover and focus changes.
+// Each inline drawing also supplies the paths for the large desktop preview.
 const visuals = projects.map(({ visual }) => ({
   id: visual,
-  diagram: <ProjectVisual type={visual} />,
+  thumbnail: <ProjectVisual type={visual} />,
+  diagram: <ProjectVisual type={visual} preview />,
 }))
 
 type Project = (typeof projects)[number]
@@ -39,9 +40,6 @@ function ProjectRow({
   }
   const title = (
     <>
-      <span className={styles.number} aria-hidden="true">
-        {String(index + 1).padStart(2, '0')}
-      </span>
       <span>
         <strong>{project.name}</strong>
         <small>{project.label}</small>
@@ -52,6 +50,7 @@ function ProjectRow({
 
   return (
     <li data-active={active || undefined}>
+      <div className={styles.thumbnail}>{visuals[index].thumbnail}</div>
       {project.href ? (
         <a {...props} href={project.href} target="_blank" rel="noreferrer">
           {title}

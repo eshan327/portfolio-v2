@@ -93,6 +93,7 @@ test.describe('touch and keyboard', () => {
 
   test('tapping and pressing Enter cycle through all three knots', async ({ page }) => {
     const { button, frame } = await openKnot(page)
+    await expect(button).toHaveAccessibleDescription(/tap to change/i)
     const trefoil = await frame()
     await button.tap()
     await expect(button).toHaveAccessibleDescription(/cinquefoil/i)
@@ -101,6 +102,7 @@ test.describe('touch and keyboard', () => {
     const cinquefoil = await frame()
     await button.press('Enter')
     await expect(button).toHaveAccessibleDescription(/figure[- ]eight/i)
+    await expect(button).toHaveAccessibleDescription(/enter to change/i)
     await expect.poll(frame).not.toBe(cinquefoil)
 
     await button.press('Enter')

@@ -26,6 +26,10 @@ test('desktop previews follow hover, keyboard focus and Palette selection', asyn
   await expect(preview).toContainText(projects[0].detail)
   const diagram = page.locator('#work figure [data-active]')
   await expect(diagram.locator('svg')).toBeVisible()
+  // An empty SVG still has a layout box if its referenced paths are missing.
+  for (const drawing of await page.locator('#work figure use').all()) {
+    expect(await drawing.evaluate((el: SVGUseElement) => el.getBBox().width)).toBeGreaterThan(0)
+  }
 
   await page.getByRole('link', { name: /Flowtime/ }).hover()
   await expect(preview).toContainText('A focus timer')
@@ -52,6 +56,9 @@ test('desktop previews follow hover, keyboard focus and Palette selection', asyn
 async function checkInlineProjects(page: Page) {
   await checkProjectLinks(page)
   await expect(page.locator('#work figcaption')).toBeHidden()
+  await expect(page.locator('#work li svg[viewBox="0 0 800 440"]:visible')).toHaveCount(
+    projects.length
+  )
   await expect(page.getByRole('button', { name: /Palette/ })).toHaveCount(0)
   const details = page.locator('#work li p:visible')
   await expect(details).toHaveCount(projects.length)

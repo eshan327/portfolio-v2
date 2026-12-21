@@ -1,95 +1,114 @@
-.layout {
-  --number-width: clamp(44px, 4.5vw, 72px);
-}
 .list { list-style: none; padding: 0; }
-.list li + li { border-top: 1px solid var(--line); }
+.list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr clamp(156px, 28%, 240px);
+  column-gap: 6%;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+.list li:last-child { padding-bottom: 0; }
+.thumbnail { grid-area: 1 / 2 / 3; }
+.thumbnail svg, .visual svg { display: block; width: 100%; height: auto; }
+
+/* WebKit carries styles from the source paths into <use>. Only thicken them in inline layouts. */
+@media (width <= 1024px), (height <= 580px), (hover: none), print {
+  .thumbnail path, .thumbnail circle:not([stroke-dasharray]) {
+    vector-effect: non-scaling-stroke;
+    stroke-width: .8px;
+  }
+  .thumbnail path[stroke-linecap="round"] { stroke-width: 1.7px; }
+  .thumbnail path[opacity], .thumbnail path[transform] { stroke-width: .5px; }
+  .thumbnail circle[stroke-dasharray] { stroke-width: 6; }
+}
 
 .link {
-  display: grid;
-  grid-template-columns: var(--number-width) 1fr auto;
+  display: flex;
   align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
   width: 100%;
-  border: 0;
   padding: 0;
+  border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  font-size: clamp(20px, 1.8vw, 29px);
-  text-align: left;
+  font-size: clamp(20px, 1.65vw, 23px);
   line-height: 1.25;
+  text-align: left;
   cursor: pointer;
   transition: color 180ms ease;
 }
-.number {
-  color: var(--muted);
-  font: 400 .74em/1 var(--mono);
-  letter-spacing: -.03em;
-}
 .link strong {
   font-weight: 480;
-  letter-spacing: -.01em;
+  letter-spacing: -.02em;
 }
 .link small {
   display: block;
-  font-size: clamp(14px, 1.25vw, 20px);
   color: var(--muted);
-  margin-top: .32em;
-  letter-spacing: -.01em;
+  font-size: 15px;
+  margin-top: 4px;
 }
-.link svg { width: .85em; height: .85em; align-self: start; margin-top: .2em; color: var(--accent); }
+.link svg { width: .8em; height: .8em; color: var(--accent); }
+.link[href]::before { content: ''; position: absolute; inset: 0; }
+.link[href]:hover { color: var(--accent); }
 .preview, button.link { display: none; }
-.link.static { cursor: auto; }
-.list li { padding-block: 22px; }
-.detail { margin: 12px 0 0 var(--number-width); }
+.link.static { cursor: auto; color: inherit; }
+.detail { margin-top: 12px; max-width: 55ch; }
 
 .preview {
   position: sticky;
-  top: 40px;
+  top: 32px;
   margin: 0;
 }
-.stage { display: grid; }
+.stage {
+  --paper: #eff1f6;
+  display: grid;
+  background: var(--paper);
+  padding: 7%;
+}
 .visual {
   grid-area: 1 / 1;
   opacity: 0;
   transition: opacity 220ms ease;
 }
 .visual[data-active] { opacity: 1; }
-.visual svg { display: block; width: 100%; height: auto; }
-
 .preview figcaption {
-  font-size: clamp(17px, 1.55vw, 25px);
-  margin: 18px 1.25% 0;
+  font-size: clamp(17px, 1.35vw, 19px);
+  margin-top: 20px;
+  text-wrap: pretty;
 }
 .preview figcaption span, .detail span {
   display: block;
   color: var(--muted);
-  font-size: .88em;
-  margin-top: 5px;
+  font-size: 15px;
+  margin-top: 6px;
 }
 
 @media screen and (width > 1024px) and (height > 580px) and (hover: hover) {
   .layout[data-interactive] {
     display: grid;
-    grid-template-columns: 41% 52%;
+    grid-template-columns: var(--work-width) 50%;
     justify-content: space-between;
     align-items: start;
 
     & .preview { display: block; }
-    & button.link { display: grid; }
-    & .link.static, & .detail { display: none; }
-    & .list li { padding: 0; }
-    & .link { padding: clamp(15px, 1.3vw, 21px) 0; }
-    & .link svg, & .number { color: inherit; }
-    & [data-active] .link { color: var(--accent); }
+    & button.link { display: flex; }
+    & .link.static, & .detail, & .thumbnail { display: none; }
+    & .list li { display: block; padding: 0; }
+    & .link { padding: clamp(15px, 1.25vw, 18px) 0; }
+    & .link[href]::before { content: none; }
+    & .link svg { color: var(--muted); }
+    & li[data-active]:not(:has(:focus-visible)) { border-color: var(--accent); }
+    & [data-active] .link, & [data-active] .link svg { color: var(--accent); }
   }
 }
 
-@media (max-width: 760px) {
-  .link { font-size: clamp(17px, 5vw, 21px); }
-  .detail { font-size: 15px; margin-top: 13px; }
-  .detail span { font-size: 14px; }
-}
-
-@media (max-width: 365px) {
-  .layout { --number-width: 34px; }
+@media (max-width: 600px) {
+  .list li { grid-template-columns: 1fr 30%; column-gap: 5%; }
+  .link { grid-column: 1 / -1; }
+  .thumbnail { grid-area: 2 / 2; margin-top: 12px; }
+  .detail { font-size: 15px; text-wrap: pretty; }
+  .link small, .detail span { font-size: 14px; }
 }

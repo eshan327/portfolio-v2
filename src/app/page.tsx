@@ -31,17 +31,14 @@ export default async function Home() {
           <div className="hero-copy">
             <h1>Eshan Khan</h1>
             <p className="hero-intro">
-              Computer Science + Mathematics <br />
-              at the University of Maryland.
+              Computer Science + Mathematics <span>at the University of Maryland.</span>
             </p>
             <a className="text-link" href="#work">
-              Selected work <Arrow direction="down" />
+              View work <Arrow direction="down" />
             </a>
           </div>
           <Knot />
         </section>
-
-        <DailyQuote initialDay={quoteDay()} />
 
         <section className="work" id="work">
           <h2>Selected work</h2>
@@ -59,11 +56,13 @@ export default async function Home() {
           ))}
         </section>
 
+        <DailyQuote initialDay={quoteDay()} />
+
         <section className="contact" id="contact">
           <h2>Contact</h2>
           <div className="contact-links">
             <a href={`mailto:${SITE_EMAIL}`}>
-              Email <Arrow />
+              {SITE_EMAIL} <Arrow />
             </a>
             <a href={SITE_GITHUB} target="_blank" rel="noreferrer">
               GitHub <Arrow />

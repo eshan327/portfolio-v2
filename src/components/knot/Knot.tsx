@@ -29,7 +29,14 @@ export default function Knot() {
         aria-describedby={helpId}
       >
         <canvas ref={canvas} aria-hidden="true" width="560" height="500" />
-        <span id={helpId}>{knotNames[index]} · Drag to rotate · Click to change</span>
+        <span id={helpId} className={styles.caption}>
+          {knotNames[index]}
+          <span className={styles.hint}>
+            <span className={styles.mouse}>Drag to rotate or click to change</span>
+            <span className={styles.touch}>Drag to rotate or tap to change</span>
+            <span className={styles.keyboard}>Press Enter to change</span>
+          </span>
+        </span>
       </button>
     </div>
   )
