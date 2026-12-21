@@ -1,0 +1,95 @@
+.layout {
+  --number-width: clamp(44px, 4.5vw, 72px);
+}
+.list { list-style: none; padding: 0; }
+.list li + li { border-top: 1px solid var(--line); }
+
+.link {
+  display: grid;
+  grid-template-columns: var(--number-width) 1fr auto;
+  align-items: baseline;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(20px, 1.8vw, 29px);
+  text-align: left;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+.number {
+  color: var(--muted);
+  font: 400 .74em/1 var(--mono);
+  letter-spacing: -.03em;
+}
+.link strong {
+  font-weight: 480;
+  letter-spacing: -.01em;
+}
+.link small {
+  display: block;
+  font-size: clamp(14px, 1.25vw, 20px);
+  color: var(--muted);
+  margin-top: .32em;
+  letter-spacing: -.01em;
+}
+.link svg { width: .85em; height: .85em; align-self: start; margin-top: .2em; color: var(--accent); }
+.preview, button.link { display: none; }
+.link.static { cursor: auto; }
+.list li { padding-block: 22px; }
+.detail { margin: 12px 0 0 var(--number-width); }
+
+.preview {
+  position: sticky;
+  top: 40px;
+  margin: 0;
+}
+.stage { display: grid; }
+.visual {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.visual[data-active] { opacity: 1; }
+.visual svg { display: block; width: 100%; height: auto; }
+
+.preview figcaption {
+  font-size: clamp(17px, 1.55vw, 25px);
+  margin: 18px 1.25% 0;
+}
+.preview figcaption span, .detail span {
+  display: block;
+  color: var(--muted);
+  font-size: .88em;
+  margin-top: 5px;
+}
+
+@media screen and (width > 1024px) and (height > 580px) and (hover: hover) {
+  .layout[data-interactive] {
+    display: grid;
+    grid-template-columns: 41% 52%;
+    justify-content: space-between;
+    align-items: start;
+
+    & .preview { display: block; }
+    & button.link { display: grid; }
+    & .link.static, & .detail { display: none; }
+    & .list li { padding: 0; }
+    & .link { padding: clamp(15px, 1.3vw, 21px) 0; }
+    & .link svg, & .number { color: inherit; }
+    & [data-active] .link { color: var(--accent); }
+  }
+}
+
+@media (max-width: 760px) {
+  .link { font-size: clamp(17px, 5vw, 21px); }
+  .detail { font-size: 15px; margin-top: 13px; }
+  .detail span { font-size: 14px; }
+}
+
+@media (max-width: 365px) {
+  .layout { --number-width: 34px; }
+}

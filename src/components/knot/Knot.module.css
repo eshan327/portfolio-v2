@@ -1,0 +1,41 @@
+.frame {
+  justify-self: center;
+  width: 60%;
+  aspect-ratio: 1.12;
+  margin-block: clamp(20px, 2vw, 36px);
+}
+.frame:has([hidden]) { background: url('./trefoil.webp') center / contain no-repeat; }
+.knot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+.knot:not([hidden]) { display: block; }
+.knot:active { cursor: grabbing; }
+.knot span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--muted);
+  font: 400 12px/1.3 var(--mono);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+@media (hover: hover) {
+  .knot:hover span { opacity: 1; }
+}
+.knot:focus-visible span { opacity: 1; }
+@media (max-width: 760px) {
+  .frame { width: min(70%, 280px); margin: 12px auto 18px; }
+  .knot span { font-size: 11px; }
+}
+.knot canvas { display: block; width: 100%; height: 100%; }

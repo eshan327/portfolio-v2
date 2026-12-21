@@ -1,0 +1,74 @@
+.quote {
+  display: grid;
+  grid-template-columns: max(136px, 17%) 1fr;
+  align-items: center;
+  gap: 4%;
+  padding-block: clamp(16px, 1.6vw, 26px);
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: start;
+}
+.controls > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.controls button {
+  padding: 0;
+  gap: 7px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 450 clamp(15px, 1.1vw, 17px)/1.35 var(--font-geist), Arial, sans-serif;
+  cursor: pointer;
+}
+.controls button:disabled { visibility: hidden; }
+.controls button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.quote figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(30%);
+  align-items: center;
+  gap: 5%;
+  margin: 0;
+}
+.quote h2 {
+  color: var(--muted);
+  font: 400 clamp(14px, 1.1vw, 17px)/1.35 var(--mono);
+  letter-spacing: -.025em;
+}
+.quote blockquote {
+  font: 400 clamp(26px, 2.1vw, 34px)/1.15 var(--serif);
+  text-wrap: balance;
+  white-space: pre-line;
+}
+.quote cite a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .32em;
+}
+.quote cite a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.quote cite {
+  color: var(--accent);
+  font-size: clamp(16px, 1.2vw, 19px);
+  font-style: normal;
+}
+
+@media (max-width: 960px) {
+  .quote { gap: 3%; }
+}
+
+@media (max-width: 760px) {
+  .quote { display: block; padding-block: 10px 12px; }
+  .controls { flex-direction: row; align-items: center; justify-content: space-between; }
+  .quote figure { display: block; }
+  .quote h2 { font-size: 13px; }
+  .quote blockquote { font-size: clamp(24px, 6.25vw, 28px); margin-block: 5px 4px; text-wrap: pretty; }
+  .quote cite { font-size: 15px; }
+}
